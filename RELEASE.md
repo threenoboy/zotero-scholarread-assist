@@ -12,7 +12,7 @@
 
 ```powershell
 pwsh -NoProfile -File pack-xpi.ps1
-(Get-FileHash release\lit-pipeline-bridge@zotero.local.xpi -Algorithm SHA256).Hash
+(Get-FileHash release\zotero-scholarread-assist@threenoboy.github.io.xpi -Algorithm SHA256).Hash
 ```
 
 ## 方式一：网页直接上传（本机不装 git）

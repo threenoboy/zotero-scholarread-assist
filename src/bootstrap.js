@@ -209,7 +209,7 @@ function __LB_append(dir, name, text) {
 // ===================== 插件主体 =====================
 
 var LitBridge = {
-  id: "lit-pipeline-bridge@zotero.local",
+  id: "zotero-scholarread-assist@threenoboy.github.io",
   version: "1.0.0",
   rootURI: null,
   defaultLlm: "deepseek",

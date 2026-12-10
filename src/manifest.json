@@ -3,14 +3,14 @@
   "name": "ScholarRead Assist",
   "version": "1.0.0",
   "description": "Self-contained scholarly reading assistant: AI chat pane, single-item digest/translate/tag actions and library-level Q&A, calling cloud OpenAI-compatible models directly. No local Python backend required.",
-  "author": "local",
+  "author": "threenoboy",
   "icons": {
     "48": "content/icons/litbridge.svg",
     "96": "content/icons/litbridge.svg"
   },
   "applications": {
     "zotero": {
-      "id": "lit-pipeline-bridge@zotero.local",
+      "id": "zotero-scholarread-assist@threenoboy.github.io",
       "strict_min_version": "7.0.0",
       "strict_max_version": "10.0.*"
     }

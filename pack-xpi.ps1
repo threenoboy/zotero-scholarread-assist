@@ -26,7 +26,7 @@ $entries = @(
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$out = Join-Path $releaseDir 'lit-pipeline-bridge@zotero.local.xpi'
+$out = Join-Path $releaseDir 'zotero-scholarread-assist@threenoboy.github.io.xpi'
 if (Test-Path $out) { Remove-Item $out -Force }
 
 $zip = [System.IO.Compression.ZipFile]::Open($out, [System.IO.Compression.ZipArchiveMode]::Create)

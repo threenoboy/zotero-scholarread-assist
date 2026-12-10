@@ -3,7 +3,7 @@
 一个跑在 Zotero 内部的 AI 文献助手插件：侧栏对话、单篇提炼 / 翻译 / 打标、批量整理、期刊订阅导入、研究主题树与知识库数据集导出；另附一个可选的只读文献库 MCP server，供外部 AI 客户端检索你的文献库。
 
 - 插件版本：**1.0.0**
-- 插件 ID：`lit-pipeline-bridge@zotero.local`
+- 插件 ID：`zotero-scholarread-assist@threenoboy.github.io`
 - 兼容性：Zotero `7.0.0` – `10.0.*`（10.x 实测）
 - 插件本体不依赖 Python / Node / 本地模型；外接 MCP server 时需要本机 Python 3（纯标准库，无第三方依赖）
 
@@ -21,7 +21,7 @@
 
 ## 普通用户：从 Release 安装
 
-1. 在右侧 Releases 下载最新版 `lit-pipeline-bridge@zotero.local.xpi`。
+1. 在右侧 Releases 下载最新版 `zotero-scholarread-assist@threenoboy.github.io.xpi`。
 2. Zotero 中打开 **工具 → 附加组件**，右上角齿轮 → **从文件安装插件…**，选中该 `.xpi`，按提示重启。
 3. 在插件设置页填入你自己的 OpenAI 兼容模型 API Key（包内只内置 DeepSeek 骨架，**不带密钥**）。
 
@@ -59,7 +59,7 @@ Windows PowerShell 7：
 pwsh -NoProfile -File pack-xpi.ps1
 ```
 
-产物输出到 `release/lit-pipeline-bridge@zotero.local.xpi`（`release/` 与 `*.xpi` 已被 `.gitignore` 排除，二进制随 Release 附件分发，不进版本库）。
+产物输出到 `release/zotero-scholarread-assist@threenoboy.github.io.xpi`（`release/` 与 `*.xpi` 已被 `.gitignore` 排除，二进制随 Release 附件分发，不进版本库）。
 
 ## MCP server
 

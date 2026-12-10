@@ -1,11 +1,11 @@
 {
   "addons": {
-    "lit-pipeline-bridge@zotero.local": {
+    "zotero-scholarread-assist@threenoboy.github.io": {
       "updates": [
         {
           "version": "1.0.0",
-          "update_link": "https://github.com/<YOUR-GITHUB-USER>/zotero-scholarread-assist/releases/download/v1.0.0/lit-pipeline-bridge@zotero.local.xpi",
-          "update_hash": "sha256:59802dd108e17c818c881c91c7b9564f62723659e203758e34332f509a6e7938",
+          "update_link": "https://github.com/threenoboy/zotero-scholarread-assist/releases/download/v1.0.0/zotero-scholarread-assist@threenoboy.github.io.xpi",
+          "update_hash": "sha256:2021d3f7565163c29bf497aa7eaa1a0b2bba5e7628aee8ed9d6c3a1da59272f4",
           "applications": {
             "zotero": {
               "strict_min_version": "7.0.0",
