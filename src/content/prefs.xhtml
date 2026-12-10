@@ -1,0 +1,526 @@
+<vbox id="zotero-prefpane-litbridge">
+
+  <groupbox>
+    <label><html:h2>模型与对话</html:h2></label>
+    <hbox align="center">
+      <html:label for="lb-prefs-defaultLlm" style="width: 150px">兜底模型</html:label>
+      <menulist native="true" id="lb-prefs-defaultLlm" />
+      <label style="margin-left: 8px; opacity: .7">其他场景未单独选择时使用</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-chatLlm" style="width: 150px">闲聊对话模型</html:label>
+      <menulist native="true" id="lb-prefs-chatLlm" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-paperLlm" style="width: 150px">单篇问答模型</html:label>
+      <menulist native="true" id="lb-prefs-paperLlm" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-libraryLlm" style="width: 150px">库级问答模型</html:label>
+      <menulist native="true" id="lb-prefs-libraryLlm" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-digestLlm" style="width: 150px">AI 提炼模型</html:label>
+      <menulist native="true" id="lb-prefs-digestLlm" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-translateLlm" style="width: 150px">标题/摘要翻译模型</html:label>
+      <menulist native="true" id="lb-prefs-translateLlm" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-tagLlm" style="width: 150px">标签模型（打标 / 合并）</html:label>
+      <menulist native="true" id="lb-prefs-tagLlm" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-watchLlm" style="width: 150px">订阅判定模型</html:label>
+      <menulist native="true" id="lb-prefs-watchLlm" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-judgeLlm" style="width: 150px">树判定/综述模型</html:label>
+      <menulist native="true" id="lb-prefs-judgeLlm" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-wikiLlm" style="width: 150px">百科模式模型</html:label>
+      <menulist native="true" id="lb-prefs-wikiLlm" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-chatTemperature" style="width: 150px">对话温度</html:label>
+      <html:input type="number" id="lb-prefs-chatTemperature" size="8" min="0" max="1" step="0.1"
+        preference="extensions.litbridge.chatTemperature" />
+      <label style="margin-left: 8px; opacity: .7">0=保守，1=发散；作用于闲聊 / 单篇 / 库级对话</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-defaultMode" style="width: 150px">默认对话模式</html:label>
+      <menulist native="true" id="lb-prefs-defaultMode"
+        preference="extensions.litbridge.defaultMode">
+        <menupopup>
+          <menuitem label="闲聊（无文献材料）" value="chat" />
+          <menuitem label="单篇（本篇全文）" value="paper" />
+          <menuitem label="库级（全库/分组检索）" value="library" />
+          <menuitem label="百科（外部公开资料检索）" value="wiki" />
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-sendKey" style="width: 150px">发送快捷键</html:label>
+      <menulist native="true" id="lb-prefs-sendKey"
+        preference="extensions.litbridge.sendKey">
+        <menupopup>
+          <menuitem label="回车发送（Shift+Enter 换行）" value="enter" />
+          <menuitem label="Ctrl+Enter 发送" value="ctrl" />
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-historyLimit" style="width: 150px">保留历史轮数</html:label>
+      <html:input type="number" id="lb-prefs-historyLimit" size="8" min="2" max="100"
+        preference="extensions.litbridge.historyLimit" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-libraryLimit" style="width: 150px">库级检索条数</html:label>
+      <html:input type="number" id="lb-prefs-libraryLimit" size="8" min="1" max="50"
+        preference="extensions.litbridge.libraryLimit" />
+      <label style="margin-left: 8px; opacity: .7">每个检索词返回的证据条目上限</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-wikiEvidenceLimit" style="width: 150px">百科检索条数</html:label>
+      <html:input type="number" id="lb-prefs-wikiEvidenceLimit" size="8" min="1" max="20"
+        preference="extensions.litbridge.wikiEvidenceLimit" />
+      <label style="margin-left: 8px; opacity: .7">百科模式每次检索到的外部资料条目上限</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-wikiMaxChars" style="width: 150px">百科讲解字数上限</html:label>
+      <html:input type="number" id="lb-prefs-wikiMaxChars" size="8" min="500" max="6000" step="100"
+        preference="extensions.litbridge.wikiMaxChars" />
+      <label style="margin-left: 8px; opacity: .7">百科模式单次答复的正文字数上限</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-rounds" style="width: 150px">提炼核对轮数</html:label>
+      <html:input type="number" id="lb-prefs-rounds" size="8" min="0" max="3"
+        preference="extensions.litbridge.rounds" />
+      <label style="margin-left: 8px; opacity: .7">0=不核对直接出初稿；1=核对一轮并按需修订</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-maxChars" style="width: 150px">材料字符上限</html:label>
+      <html:input type="number" id="lb-prefs-maxChars" size="10" min="10000" max="1000000"
+        preference="extensions.litbridge.maxChars" />
+      <label style="margin-left: 8px; opacity: .7">单次送入模型的材料+历史字符上限，超出按上限截取全文</label>
+    </hbox>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>行为</html:h2></label>
+    <checkbox native="true" label="发送后自动滚动到底部"
+      preference="extensions.litbridge.autoScroll" />
+    <checkbox native="true" label="写任务完成后自动跳转到对应条目并把进度窗弹到前台（默认关闭：保持当前选中条目与焦点不变）"
+      preference="extensions.litbridge.autoJumpOnDone" />
+    <checkbox native="true" label="写回前先确认（合并/收录/树归属；提炼直接写入）"
+      preference="extensions.litbridge.confirmWrite" />
+    <checkbox native="true" label="库级回答显示出处片段"
+      preference="extensions.litbridge.showCitations" />
+    <checkbox native="true" label="会话历史追加写入本地日志留痕（重启/新对话不自动续聊）"
+      preference="extensions.litbridge.persistHistory" />
+    <checkbox native="true" label="调试模式（写诊断日志）"
+      preference="extensions.litbridge.debug" />
+    <checkbox native="true" label="翻译强制覆盖已有译文"
+      preference="extensions.litbridge.translateForce" />
+    <hbox align="center">
+      <html:label for="lb-prefs-cnRatioThreshold" style="width: 150px">中文占比跳过阈值（%）</html:label>
+      <html:input type="number" id="lb-prefs-cnRatioThreshold" size="8" min="10" max="90" step="5"
+        preference="extensions.litbridge.cnRatioThreshold" />
+      <label style="margin-left: 8px; opacity: .7">标题/摘要中文占比超过该百分比即视为中文条目，不再翻译</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-digestTemperature" style="width: 150px">提炼温度</html:label>
+      <html:input type="number" id="lb-prefs-digestTemperature" size="8" min="0" max="1" step="0.1"
+        preference="extensions.litbridge.digestTemperature" />
+      <label style="margin-left: 8px; opacity: .7">初稿 / 核对 / 修订的生成发散度</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-translateTemperature" style="width: 150px">翻译温度</html:label>
+      <html:input type="number" id="lb-prefs-translateTemperature" size="8" min="0" max="1" step="0.1"
+        preference="extensions.litbridge.translateTemperature" />
+      <label style="margin-left: 8px; opacity: .7">标题 / 摘要翻译，0 最稳妥</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-tagJudgeTemperature" style="width: 150px">打标/判定温度</html:label>
+      <html:input type="number" id="lb-prefs-tagJudgeTemperature" size="8" min="0" max="1" step="0.1"
+        preference="extensions.litbridge.tagJudgeTemperature" />
+      <label style="margin-left: 8px; opacity: .7">关键词、标签合并、订阅与树归属判定</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-summaryTemperature" style="width: 150px">综述温度</html:label>
+      <html:input type="number" id="lb-prefs-summaryTemperature" size="8" min="0" max="1" step="0.1"
+        preference="extensions.litbridge.summaryTemperature" />
+      <label style="margin-left: 8px; opacity: .7">节点综述生成发散度</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-judgeBatchSize" style="width: 150px">树判定每批条数</html:label>
+      <html:input type="number" id="lb-prefs-judgeBatchSize" size="8" min="1" max="50" step="1"
+        preference="extensions.litbridge.judgeBatchSize" />
+      <label style="margin-left: 8px; opacity: .7">每批送入模型判定的文献篇数</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-summaryMaxChars" style="width: 150px">综述字数上限</html:label>
+      <html:input type="number" id="lb-prefs-summaryMaxChars" size="8" min="100" max="2000" step="50"
+        preference="extensions.litbridge.summaryMaxChars" />
+      <label style="margin-left: 8px; opacity: .7">节点综述超出该字数截断</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-keywordBodyChars" style="width: 150px">打标送入正文长度</html:label>
+      <html:input type="number" id="lb-prefs-keywordBodyChars" size="8" min="500" max="30000" step="500"
+        preference="extensions.litbridge.keywordBodyChars" />
+      <label style="margin-left: 8px; opacity: .7">关键词提取时送入模型的正文字符上限</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-requestTimeoutSec" style="width: 150px">请求超时（秒）</html:label>
+      <html:input type="number" id="lb-prefs-requestTimeoutSec" size="8" min="10" max="600" step="10"
+        preference="extensions.litbridge.requestTimeoutSec" />
+      <label style="margin-left: 8px; opacity: .7">模型接口未响应的兜底超时（注册表未配 timeout 时生效）</label>
+    </hbox>
+
+    <hbox align="center">
+      <html:label for="lb-prefs-keywordStrategy" style="width: 150px">关键词提取策略</html:label>
+      <menulist native="true" id="lb-prefs-keywordStrategy"
+        preference="extensions.litbridge.keywordStrategy">
+        <menupopup>
+          <menuitem label="规则优先，模型兜底" value="rule-first" />
+          <menuitem label="仅规则提取（不调模型）" value="rule-only" />
+          <menuitem label="仅模型识别" value="llm-only" />
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-keywordMax" style="width: 150px">单篇关键词上限</html:label>
+      <html:input type="number" id="lb-prefs-keywordMax" size="8" min="1" max="15"
+        preference="extensions.litbridge.keywordMax" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-digestMaxChars" style="width: 150px">提炼稿字数上限</html:label>
+      <html:input type="number" id="lb-prefs-digestMaxChars" size="8" min="500" max="4000"
+        preference="extensions.litbridge.digestMaxChars" />
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-batchDelay" style="width: 150px">批量条目间隔（毫秒）</html:label>
+      <html:input type="number" id="lb-prefs-batchDelay" size="8" min="0" max="1000"
+        preference="extensions.litbridge.batchDelay" />
+      <label style="margin-left: 8px; opacity: .7">批量打标 / 整理时每条之间的停顿，避免瞬时重压</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-journalMinCount" style="width: 150px">期刊分组门槛（篇）</html:label>
+      <html:input type="number" id="lb-prefs-journalMinCount" size="8" min="1" max="100"
+        preference="extensions.litbridge.journalMinCount" />
+      <label style="margin-left: 8px; opacity: .7">期刊文章数达到该数量即在「ScholarRead Assist」根分组下按期刊建子分组</label>
+    </hbox>
+    <checkbox native="true" label="思考过程默认展开"
+      preference="extensions.litbridge.reasoningExpanded" />
+    <checkbox native="true" label="标签合并后规范名统一小写"
+      preference="extensions.litbridge.mergeLowercase" />
+    <hbox align="center" style="margin-top: 6px">
+      <html:label for="lb-prefs-dataDir" style="width: 150px">插件数据目录</html:label>
+      <html:input type="text" id="lb-prefs-dataDir" size="48"
+        preference="extensions.litbridge.dataDir" />
+    </hbox>
+    <label value="相对路径按 Zotero 配置目录解析；填绝对路径则直接使用。" />
+    <label id="lb-prefs-dataDirCurrent" style="opacity: .7" value="" />
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>知识库数据集导出</html:h2></label>
+    <hbox align="center">
+      <html:label for="lb-prefs-chunkMaxChars" style="width: 150px">切块单块上限（字符）</html:label>
+      <html:input type="number" id="lb-prefs-chunkMaxChars" size="8" min="200" max="2000" step="50"
+        preference="extensions.litbridge.chunkMaxChars" />
+      <label style="margin-left: 8px; opacity: .7">单块正文最大字符数，超出按段落硬切</label>
+    </hbox>
+    <hbox align="center">
+      <html:label for="lb-prefs-chunkMinChars" style="width: 150px">尾块并入阈值（字符）</html:label>
+      <html:input type="number" id="lb-prefs-chunkMinChars" size="8" min="20" max="300"
+        preference="extensions.litbridge.chunkMinChars" />
+      <label style="margin-left: 8px; opacity: .7">尾部短于该字数的块并入上一块</label>
+    </hbox>
+    <checkbox native="true" label="导出条目全文缓存到数据集（关闭后仅导摘要 / 提炼稿 / 笔记）"
+      preference="extensions.litbridge.includeFulltext" />
+    <hbox align="center" style="margin-top: 6px">
+      <html:label for="lb-prefs-datasetRebuildMode" style="width: 150px">数据集重建方式</html:label>
+      <menulist native="true" id="lb-prefs-datasetRebuildMode"
+        preference="extensions.litbridge.datasetRebuildMode">
+        <menupopup>
+          <menuitem label="增量对账（未变跳过）" value="incremental" />
+          <menuitem label="校验修复（逐条验健康度，坏/缺才重写）" value="verify" />
+          <menuitem label="全量清空重写（默认，忽略指纹，清原料与派生后重建）" value="full" />
+        </menupopup>
+      </menulist>
+      <label style="margin-left: 8px; opacity: .7">派生索引每次都按当前库全量重建；仅原料条目是否重写受此模式影响</label>
+    </hbox>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>模型注册表（OpenAI 兼容端点）</html:h2></label>
+    <vbox class="indented-pref">
+      <label value="内置默认仅 deepseek；可在此直接编辑注册表覆盖，保存后下拉自动刷新。"/>
+      <html:textarea id="lb-prefs-providers-json" rows="14" style="width: 100%;font-family: monospace;"
+        placeholder="载入内嵌注册表或已保存的覆盖配置" />
+      <hbox align="center" style="margin-top: 6px">
+        <html:button id="lb-prefs-reload">重新载入</html:button>
+        <html:button id="lb-prefs-save" style="margin-left: 6px">保存注册表</html:button>
+        <label id="lb-prefs-status" style="margin-left: 8px; opacity: .8"></label>
+      </hbox>
+    </vbox>
+    <vbox class="indented-pref" style="margin-top: 8px">
+      <label value="JSON 格式说明："/>
+      <label value='{ "providers": { "自定义名称": { "type": "openai", "base_url": "https://.../v1", "model": "模型标识", "api_key": "密钥", "temperature": 0.1, "timeout": 300 } } }'/>
+      <label value="type 仅支持 openai（OpenAI 兼容 /chat/completions）；base_url、model、api_key 任一留空的条目不进下拉，只有填好密钥的模型才会出现在选择框。"/>
+      <label value="注意：本包内置条目不携带密钥；使用前请在上方注册表填入你自己的端点与 api_key，切勿把他人密钥随包分发。"/>
+    </vbox>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>订阅、同义规则与研究树配置</html:h2></label>
+    <vbox class="indented-pref">
+      <label value="标签同义规则表（JSON）：把不同写法的标签归并到同一个规范标签；标签合并先按本表归并，模型新归并的组可在合并后询问是否写入本表。"/>
+      <html:textarea id="lb-prefs-synonyms-json" rows="8" style="width: 100%;font-family: monospace;" />
+      <hbox align="center" style="margin-top: 6px">
+        <html:button id="lb-prefs-synonyms-reload">重新载入</html:button>
+        <html:button id="lb-prefs-synonyms-save" style="margin-left: 6px">保存规则表</html:button>
+      </hbox>
+      <vbox style="margin-top: 6px; opacity: .85; font-size: 11px">
+        <label value="结构：{ &quot;规范标签&quot;: [ &quot;别名1&quot;, &quot;别名2&quot;, … ] }"/>
+        <label value="• 键（规范标签）：希望最终保留的标签名；值是会被归并到它的别名 / 近义词 / 旧写法数组。"/>
+        <label value="• 匹配不区分大小写；留空 { } 表示不做任何标签归并。"/>
+        <label value="示例："/>
+        <html:pre style="margin: 4px 0 0; font-family: monospace; white-space: pre-wrap;">{
+  "机器学习": ["machine learning", "ML", "neural network"],
+  "材料强度": ["strength of materials", "mechanical strength"]
+}</html:pre>
+      </vbox>
+    </vbox>
+    <vbox class="indented-pref" style="margin-top: 8px">
+      <label value="期刊 / 预印本订阅源表（JSON）：RSS、arXiv 与 Crossref 三个通道抓取题录，再由判定模型对照研究方向画像决定是否收录。工具菜单分「最近新增」与「历史回填」两种更新方式。"/>
+      <html:textarea id="lb-prefs-feeds-json" rows="8" style="width: 100%;font-family: monospace;" />
+      <hbox align="center" style="margin-top: 6px">
+        <html:button id="lb-prefs-feeds-reload">重新载入</html:button>
+        <html:button id="lb-prefs-feeds-save" style="margin-left: 6px">保存源表</html:button>
+        <checkbox native="true" label="同时检索 arXiv" preference="extensions.litbridge.watchIncludeArxiv" style="margin-left: 8px"/>
+        <checkbox native="true" label="启用 Crossref 元数据通道（按 ISSN 拉取，覆盖无 RSS 的刊）" preference="extensions.litbridge.watchCrossrefEnabled" style="margin-left: 8px"/>
+      </hbox>
+      <hbox align="center" style="margin-top: 6px">
+        <html:label for="lb-prefs-watchRecentDays" style="width: 130px">最近新增回溯（天）</html:label>
+        <html:input type="number" id="lb-prefs-watchRecentDays" size="6" min="1" max="365"
+          preference="extensions.litbridge.watchRecentDays" />
+        <html:label for="lb-prefs-watchRecentMaxPerFeed" style="width: 130px; margin-left: 10px">最近每刊上限（条）</html:label>
+        <html:input type="number" id="lb-prefs-watchRecentMaxPerFeed" size="6" min="10" max="1000"
+          preference="extensions.litbridge.watchRecentMaxPerFeed" />
+        <html:label for="lb-prefs-watchBackfillYears" style="width: 130px; margin-left: 10px">历史回填回溯（年）</html:label>
+        <html:input type="number" id="lb-prefs-watchBackfillYears" size="6" min="1" max="30"
+          preference="extensions.litbridge.watchBackfillYears" />
+        <html:label for="lb-prefs-watchBackfillMaxPerFeed" style="width: 130px; margin-left: 10px">回填每刊上限（条）</html:label>
+        <html:input type="number" id="lb-prefs-watchBackfillMaxPerFeed" size="6" min="20" max="2000"
+          preference="extensions.litbridge.watchBackfillMaxPerFeed" />
+      </hbox>
+      <hbox align="center" style="margin-top: 6px">
+        <html:label for="lb-prefs-watchArxivMax" style="width: 130px">arXiv 每刊条数</html:label>
+        <html:input type="number" id="lb-prefs-watchArxivMax" size="6" min="1" max="100"
+          preference="extensions.litbridge.watchArxivMax" />
+        <html:label for="lb-prefs-watchTreeContextMaxChars" style="width: 130px; margin-left: 10px">树参考字数上限</html:label>
+        <html:input type="number" id="lb-prefs-watchTreeContextMaxChars" size="6" min="500" max="20000"
+          preference="extensions.litbridge.watchTreeContextMaxChars" />
+        <html:label for="lb-prefs-watchAbstractMaxChars" style="width: 130px; margin-left: 10px">入库摘要上限（字）</html:label>
+        <html:input type="number" id="lb-prefs-watchAbstractMaxChars" size="6" min="500" max="20000"
+          preference="extensions.litbridge.watchAbstractMaxChars" />
+        <html:label for="lb-prefs-watchFetchTimeoutSec" style="width: 130px; margin-left: 10px">抓取超时（秒）</html:label>
+        <html:input type="number" id="lb-prefs-watchFetchTimeoutSec" size="6" min="5" max="300"
+          preference="extensions.litbridge.watchFetchTimeoutSec" />
+      </hbox>
+      <hbox align="center" style="margin-top: 6px">
+        <html:label for="lb-prefs-watchJudgeBatchSize" style="width: 130px">订阅判定每批条数</html:label>
+        <html:input type="number" id="lb-prefs-watchJudgeBatchSize" size="6" min="1" max="50"
+          preference="extensions.litbridge.watchJudgeBatchSize" />
+        <html:label for="lb-prefs-watchBatchMaxChars" style="width: 130px; margin-left: 10px">每批字符上限</html:label>
+        <html:input type="number" id="lb-prefs-watchBatchMaxChars" size="6" min="2000" max="120000"
+          preference="extensions.litbridge.watchBatchMaxChars" />
+        <label style="margin-left: 8px; opacity: .7">超字符预算自动拆小批；漏判条目自动逐条重判</label>
+      </hbox>
+      <vbox style="margin-top: 6px; opacity: .85; font-size: 11px">
+        <label value="结构：{ &quot;feeds&quot;: [ { 源配置 }, … ] }，每个源字段："/>
+        <label value="• name：来源名（必填；勾选 arXiv 时按此刊名检索）。"/>
+        <label value="• rss：RSS 地址，有则抓取该源；Elsevier 刊可填 ScienceDirect RSS。"/>
+        <label value="• issn：期刊 ISSN；填了即启用 Crossref 通道按 ISSN 拉题录（无公开 RSS 的 SAGE / Wiley / IEEE 等刊靠此通道），并用于 DOI / 题名去重。"/>
+        <label value="• enabled：false 暂停该源；缺省视为启用。"/>
+        <label value="• zone：可选，分区 / 等级备注，仅作标注，不参与抓取。"/>
+        <label value="• why：可选，用途备注，仅自用说明，不参与判定。"/>
+        <label value="更新方式：工具菜单「最近新增」抓近期窗口（RSS 最新页 + arXiv 最新 + Crossref 近 N 天）；「历史回填」按回填年限经 Crossref 分页拉取历史，受每刊上限保护。"/>
+        <label value="留空 { &quot;feeds&quot;: [] } 表示不订阅任何期刊。示例："/>
+        <html:pre style="margin: 4px 0 0; font-family: monospace; white-space: pre-wrap;">{
+  "feeds": [
+    {
+      "name": "Example Journal",
+      "issn": "",
+      "zone": "",
+      "rss": "https://example.org/feed.xml",
+      "why": "备注：关注某一方向",
+      "enabled": true
+    }
+  ]
+}</html:pre>
+      </vbox>
+    </vbox>
+    <vbox class="indented-pref" style="margin-top: 8px">
+      <label value="研究方向画像（纯文本，不是 JSON）：作为订阅判定与收录偏好的依据，模型据此判断新文献是否推荐。"/>
+      <html:textarea id="lb-prefs-directions" rows="6" style="width: 100%;font-family: monospace;" />
+      <hbox align="center" style="margin-top: 6px">
+        <html:button id="lb-prefs-directions-reload">重新载入</html:button>
+        <html:button id="lb-prefs-directions-save" style="margin-left: 6px">保存画像</html:button>
+      </hbox>
+      <vbox style="margin-top: 6px; opacity: .85; font-size: 11px">
+        <label value="写法：把你关注的主题、关键词、想收录 / 想排除的倾向写清楚，一行一条或分块均可，中英文混用也行。"/>
+        <label value="留空则订阅判定不参考个人方向。示例："/>
+        <html:pre style="margin: 4px 0 0; font-family: monospace; white-space: pre-wrap;">关注：机器学习、监督学习、文本分类
+关注：传感器信号处理与缺陷检测
+暂不收录：纯理论综述、与本方向无关的医学成像</html:pre>
+      </vbox>
+    </vbox>
+    <vbox class="indented-pref" style="margin-top: 8px">
+      <label value="研究树分层规格：第一行为根节点（即这棵树的名称），后续行按缩进表示父子层级；每个节点填名字 / 描述 / 关键词，可切换 Markdown 大纲双向编辑。"/>
+      <hbox align="center" style="margin-top: 6px">
+        <html:button id="lb-tree-mode-visual">行编辑器</html:button>
+        <html:button id="lb-tree-mode-md" style="margin-left:6px">Markdown 大纲</html:button>
+        <html:button id="lb-tree-add-root" style="margin-left:12px">＋根节点</html:button>
+        <html:button id="lb-tree-add-child" style="margin-left:6px">＋选中节点子级</html:button>
+        <html:button id="lb-prefs-tree-reload" style="margin-left:12px">重新载入</html:button>
+        <html:button id="lb-prefs-tree-save" style="margin-left:6px">保存树规格</html:button>
+      </hbox>
+      <vbox id="lb-tree-visual" style="margin-top: 6px">
+        <html:div id="lb-tree-rows" style="margin-top:6px;"/>
+      </vbox>
+      <vbox id="lb-tree-md-box" hidden="true" style="margin-top: 6px">
+        <html:textarea id="lb-prefs-tree-md" rows="10" style="width: 100%;font-family: monospace;"/>
+        <hbox align="center" style="margin-top: 6px">
+          <html:button id="lb-tree-md-parse">大纲 → 行编辑器</html:button>
+          <html:button id="lb-tree-md-format" style="margin-left:6px">行编辑器 → 大纲</html:button>
+        </hbox>
+      </vbox>
+      <vbox style="margin-top: 6px; opacity: .85; font-size: 11px">
+        <label value="层级：第一行为根节点；点 → 增加缩进（成为子级），点 ← 减少缩进；↑↓ 调整顺序；✕ 删除；点选一行后可加子级。"/>
+        <label value="关键词：逗号 / 顿号分隔；统一转小写做子串包含，标题与提炼稿文本任一命中即归入该节点，同一篇可进入多个子节点。"/>
+        <label value="描述：写进节点笔记，供 AI 判定归属时参考。"/>
+        <label value="工具菜单的判定 / 综述 / 关键词为全局范围：按规格自上而下处理整棵树，祖先节点先更新；合集右键仅处理当前节点。"/>
+        <label value="保存树规格后自动在 ScholarRead Assist → 研究树 下建出对应节点分组；规格中删除的节点会移除其分组（条目、PDF、笔记保留在文库）。"/>
+      </vbox>
+    </vbox>
+    <vbox class="indented-pref" style="margin-top: 8px">
+      <label value="节点整理（AI 判定归属）："/>
+      <hbox align="center">
+        <html:label for="lb-prefs-treeScopeMode" style="width: 150px">判定范围</html:label>
+        <menulist native="true" id="lb-prefs-treeScopeMode" preference="extensions.litbridge.treeScopeMode">
+          <menupopup>
+            <menuitem label="父节点全量" value="full"/>
+            <menuitem label="仅上次判定后新增" value="incremental"/>
+            <menuitem label="按节点关键词预筛" value="keyword"/>
+          </menupopup>
+        </menulist>
+      </hbox>
+      <hbox align="center">
+        <html:label for="lb-prefs-treeExportCollections" style="width: 150px">导航合集白名单</html:label>
+        <html:input id="lb-prefs-treeExportCollections" style="flex:1" preference="extensions.litbridge.treeExportCollections"/>
+      </hbox>
+      <label style="opacity:.7;font-size:11px">逗号 / 分号分隔；除「研究树」整支外，仅名单内合集及其嵌套后代进入导航树，期刊分组、状态桶、订阅收录、Highlight/other 不纳入。</label>
+      <hbox align="center">
+        <html:label for="lb-prefs-treeExcludeCollections" style="width: 150px">排除合集名</html:label>
+        <html:input id="lb-prefs-treeExcludeCollections" style="flex:1" preference="extensions.litbridge.treeExcludeCollections"/>
+      </hbox>
+      <label style="opacity:.7;font-size:11px">逗号 / 分号分隔；名单内合集及其子合集的条目不进入判定域。</label>
+      <checkbox native="true" label="归属写回后自动生成节点综述（关闭后在合集右键手动生成）" preference="extensions.litbridge.treeAutoSummary"/>
+      <checkbox native="true" label="存疑条目读取全文后二次强制判定" preference="extensions.litbridge.treeFulltextUncertain"/>
+      <checkbox native="true" label="归属写回后依据成员与标签自动刷新节点关键词" preference="extensions.litbridge.treeAutoRefreshKeywords"/>
+      <checkbox native="true" label="研究树仅纳入学术类型条目（期刊 / 会议 / 学位论文 / 预印本 / 图书 / 章节 / 报告 / 专利），排除网页、博客、程序、文档" preference="extensions.litbridge.treeAcademicOnly"/>
+    </vbox>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>提示词定制</html:h2></label>
+    <label value="留空则使用内置默认；标「JSON」的判定类须保留约定的输出结构，改坏会导致结果解析失败。" />
+    <hbox align="center" style="margin: 6px 0">
+      <html:button id="lb-prompt-save">保存全部提示词</html:button>
+      <html:button id="lb-prompt-reset" style="margin-left: 6px">恢复内置默认</html:button>
+      <label id="lb-prompt-status" style="margin-left: 8px; opacity: .8"></label>
+    </hbox>
+    <vbox class="indented-pref">
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptPaper" style="width:170px">单篇问答 · 系统</html:label>
+        <html:textarea id="lb-prompt-promptPaper" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptFree" style="width:170px">闲聊对话 · 系统</html:label>
+        <html:textarea id="lb-prompt-promptFree" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptLib" style="width:170px">库级问答 · 系统</html:label>
+        <html:textarea id="lb-prompt-promptLib" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptGen" style="width:170px">提炼初稿</html:label>
+        <html:textarea id="lb-prompt-promptGen" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptCritic" style="width:170px">提炼核对</html:label>
+        <html:textarea id="lb-prompt-promptCritic" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptEdit" style="width:170px">提炼修订</html:label>
+        <html:textarea id="lb-prompt-promptEdit" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptTitleTranslate" style="width:170px">标题翻译</html:label>
+        <html:textarea id="lb-prompt-promptTitleTranslate" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptAbstractTranslate" style="width:170px">摘要翻译</html:label>
+        <html:textarea id="lb-prompt-promptAbstractTranslate" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptKeyword" style="width:170px">关键词提取</html:label>
+        <html:textarea id="lb-prompt-promptKeyword" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptMerge" style="width:170px">标签合并</html:label> <label style="margin-left:6px;color:#c83">须输出 JSON</label>
+        <html:textarea id="lb-prompt-promptMerge" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptWatchTitle" style="width:170px">订阅题名判定</html:label> <label style="margin-left:6px;color:#c83">须输出 JSON</label>
+        <html:textarea id="lb-prompt-promptWatchTitle" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptWatchAbs" style="width:170px">订阅摘要判定</html:label> <label style="margin-left:6px;color:#c83">须输出 JSON</label>
+        <html:textarea id="lb-prompt-promptWatchAbs" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptTreeJudge" style="width:170px">研究树归属判定</html:label> <label style="margin-left:6px;color:#c83">须输出 JSON</label>
+        <html:textarea id="lb-prompt-promptTreeJudge" rows="4" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptTreeSummary" style="width:170px">节点综述</html:label>
+        <html:textarea id="lb-prompt-promptTreeSummary" rows="4" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptTreeKeywords" style="width:170px">节点关键词归纳</html:label> <label style="margin-left:6px;color:#c83">须输出 JSON</label>
+        <html:textarea id="lb-prompt-promptTreeKeywords" rows="4" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+      <hbox align="baseline" style="margin-top:6px">
+        <html:label for="lb-prompt-promptWiki" style="width:170px">百科模式 · 系统</html:label>
+        <html:textarea id="lb-prompt-promptWiki" rows="2" style="flex:1;font-family:monospace;"></html:textarea>
+      </hbox>
+    </vbox>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>设置备份</html:h2></label>
+    <hbox align="center">
+      <html:button id="lb-prefs-export-settings">导出设置…</html:button>
+      <html:button id="lb-prefs-import-settings" style="margin-left: 6px">导入设置…</html:button>
+      <label id="lb-prefs-settings-status" style="margin-left: 8px; opacity: .8"></label>
+    </hbox>
+    <label value="导出包含模型注册表（含 api_key）与各项偏好；文件含敏感密钥，请勿随包或公开分发。" />
+  </groupbox>
+
+</vbox>
