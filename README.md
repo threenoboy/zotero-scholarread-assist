@@ -46,7 +46,7 @@ zotero-scholarread-assist/
 │   ├── 使用说明.md
 │   └── 附-AI文献辅助思考.md
 ├── pack-xpi.ps1          # 从 src/ 打包 xpi 到 release/
-├── update.json            # 可选自动更新清单模板（Mozilla 风格）
+├── update.json            # 更新清单（manifest 的 update_url 指向它，Mozilla 风格）
 ├── .gitignore
 └── README.md
 ```
@@ -71,13 +71,13 @@ pwsh -NoProfile -File pack-xpi.ps1
 - **不含个人课题配置**：订阅源表、研究方向画像、研究树规格、同义词规则、本地数据集、手写笔记均不随包分发，由使用者首次使用后在本机自行配置。
 - 本机个人数据、备份文件、密钥留档已在 `.gitignore` 中排除。
 
-## 自动更新（可选）
+## 更新清单
 
-`update.json` 是 Mozilla 风格的更新清单模板。发布新版时：
+`src/manifest.json` 里的 `update_url` 指向仓库根目录的 `update.json`。Zotero 解析插件清单时**要求该字段存在**，即使暂时不推送自动更新也要保留这个链接；是否真正提示更新，取决于清单里有没有对应版本的条目。发布新版时：
 
 1. 重新计算新 xpi 的 SHA-256，替换 `update_hash`；
 2. 把 `update_link` 换成 Release 附件直链；
-3. 如需启用自动更新，再在 `src/manifest.json` 中加入指向该清单的 `update_url`。
+3. 确认 `update_url` 的 raw 路径分支名（`main`/`master`）与仓库默认分支一致。
 
 ## 许可证
 

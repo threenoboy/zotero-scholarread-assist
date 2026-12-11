@@ -5,7 +5,7 @@
         {
           "version": "1.0.0",
           "update_link": "https://github.com/threenoboy/zotero-scholarread-assist/releases/download/v1.0.0/zotero-scholarread-assist@threenoboy.github.io.xpi",
-          "update_hash": "sha256:2021d3f7565163c29bf497aa7eaa1a0b2bba5e7628aee8ed9d6c3a1da59272f4",
+          "update_hash": "sha256:c64146c5e76cdee81ceb12187d4b3a19386e53fe23346744ab0d2fe8c4d95199",
           "applications": {
             "zotero": {
               "strict_min_version": "7.0.0",

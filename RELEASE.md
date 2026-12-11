@@ -42,7 +42,7 @@ git push -u origin main
 3. 发布后复制附件直链，回填 `update.json`：
    - `update_link` 改为该 Release 附件直链；
    - `update_hash` 填本次 xpi 的 `sha256:<哈希>`；
-   - 如需插件内自动更新，再在 `src/manifest.json` 加 `update_url` 指向该 JSON 的 raw 直链。
+   - `manifest.json` 的 `update_url` 已指向该 JSON 的 raw 直链；若默认分支不是 `main`，同步改分支名。
 
 ## 后续发版
 
